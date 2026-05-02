@@ -331,6 +331,7 @@ body{background:var(--paper);color:var(--ink);font-family:'Newsreader',serif;fon
     <button class="gbt" onclick="showSec('shopping',this)">🛒 Shopping</button>
     <button class="gbt" onclick="showSec('meals',this)">📅 All Meals</button>
     <button class="gbt" onclick="showSec('snacks',this)">🍎 Snacks</button>
+    <button class="gbt" onclick="showSec('staples',this)">🫙 Staples</button>
   </div>
 </nav>
 
@@ -374,6 +375,22 @@ body{background:var(--paper);color:var(--ink);font-family:'Newsreader',serif;fon
   <div id="sl1" class="sl-panel active"></div>
   <div id="sl2" class="sl-panel"></div>
   <div id="sl3" class="sl-panel"></div>
+</div>
+</div>
+
+<!-- ══ STAPLES SECTION ════════════════════════════════════ -->
+<div class="sec" id="sec-staples">
+<div class="wrap">
+  <div class="sec-head solo">
+    <div>
+      <div class="kicker">always in the cupboard · never on the shopping list</div>
+      <div class="sec-title">YOUR<br><span class="ac">STAPLES</span></div>
+    </div>
+  </div>
+
+  <div class="note">These are excluded from all three weekly shopping lists. If you run out of anything here, add it to your regular shop — it won't appear on the weekly lists.</div>
+
+  <div id="staples-grid"></div>
 </div>
 </div>
 
@@ -1355,6 +1372,57 @@ function toggleSLItem(el, wi) {
   document.getElementById('slprog' + wi).style.width = pct + '%';
   document.getElementById('slcount' + wi).textContent = `${checked} / ${total}`;
 }
+// ── STAPLES ───────────────────────────────────────────────
+const staples = [
+  { icon:"🥦", title:"Fresh Veg (always stocked)", items:[
+    "Carrots","Onions","Broccoli","Garlic","Ginger"
+  ]},
+  { icon:"🫘", title:"Pulses & Legumes", items:[
+    "Red lentils","Green lentils","Chickpeas","Black beans","Butter beans","Cashews"
+  ]},
+  { icon:"🌾", title:"Grains, Bread & Pasta", items:[
+    "Oats","Rice","Pasta","Noodles","Pitta bread","Bread","Granola"
+  ]},
+  { icon:"🥜", title:"Nuts, Seeds & Spreads", items:[
+    "Peanut butter","Almonds","Sunflower seeds","Pumpkin seeds","Tahini"
+  ]},
+  { icon:"🫙", title:"Oils, Sauces & Condiments", items:[
+    "Olive oil","Vegetable oil","Coconut oil","Soy sauce","Sesame oil",
+    "Rice vinegar","Tomato puree","Mayo","Marmite"
+  ]},
+  { icon:"🥫", title:"Tins & Cartons", items:[
+    "Chopped tomatoes","Coconut milk","Baked beans","Stock","Oat milk"
+  ]},
+  { icon:"🧂", title:"Spices & Seasonings", items:[
+    "Salt","Pepper","Cumin","Coriander","Cinnamon","Chilli powder",
+    "Curry powder","Garlic powder","Onion powder","Smoked paprika",
+    "Herbes de Provence","Nooch (nutritional yeast)","Kala namak (black salt)"
+  ]},
+  { icon:"🥛", title:"Dairy Alternatives & Chilled", items:[
+    "Tofu (firm)","Oat milk","Yoghurt","Marg (vegan butter)"
+  ]},
+  { icon:"🍫", title:"Other", items:[
+    "Coffee","Fruit (seasonal)","Coconut oil"
+  ]},
+];
+
+const staplesGrid = document.getElementById('staples-grid');
+staplesGrid.innerHTML = `
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:8px;">
+    ${staples.map(sec => `
+      <div style="background:white;border:1.5px solid var(--rule);border-radius:10px;overflow:hidden;">
+        <div style="background:var(--paper2);padding:12px 16px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:10px;">
+          <span style="font-size:18px">${sec.icon}</span>
+          <span style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--ink)">${sec.title}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-left:auto">${sec.items.length} items</span>
+        </div>
+        <div style="padding:10px 14px;display:flex;flex-wrap:wrap;gap:5px;">
+          ${sec.items.map(item => `
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink2);background:var(--paper2);border:1px solid var(--rule);padding:3px 10px;border-radius:100px;">${item}</span>
+          `).join('')}
+        </div>
+      </div>`).join('')}
+  </div>`;
 </script>
 </body>
 </html>
