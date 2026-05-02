@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3-Week Vegan Family Meal Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=JetBrains+Mono:wght@300;400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f2ede4; --paper2:#ebe5da; --ink:#1e1b15; --ink2:#3a352a;
+  --muted:#7a7060; --faint:#c8bfaa; --rule:#d5cdb8;
+  --rust:#b85c38; --rust-pale:#f5e8e2;
+  --forest:#3d6b4a; --forest-pale:#deeee3;
+  --slate:#3a5270; --slate-pale:#dce7f2;
+  --ok:#3d6b4a; --ok-bg:#deeee3;
+  --warn:#b85c38; --warn-bg:#f5e8e2;
+  --b-col:#7a5c2e; --b-bg:#f5eddf;
+  --l-col:#2e6b5a; --l-bg:#dff0ea;
+  --d-col:#3a4f7a; --d-bg:#dfe7f5;
+  --batch-col:#6b4a2e; --batch-bg:#f5e8df;
+  --w1:#c05a1f; --w1p:#faeadf;
+  --w2:#2d6b4a; --w2p:#dff0e8;
+  --w3:#3a5490; --w3p:#e0e9f8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:'Newsreader',serif;font-size:16px;line-height:1.6;}
+
+/* ── GLOBAL NAV ────────────────────────────────────────── */
+.gnav{position:sticky;top:0;z-index:200;background:var(--ink);display:flex;align-items:stretch;border-bottom:2px solid #000;}
+.gnav-brand{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);padding:0 20px;display:flex;align-items:center;border-right:1px solid rgba(255,255,255,.1);white-space:nowrap;}
+.gnav-tabs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;}
+.gnav-tabs::-webkit-scrollbar{display:none;}
+.gbt{flex-shrink:0;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:15px 24px;border:none;background:none;color:rgba(255,255,255,.4);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s;white-space:nowrap;}
+.gbt:hover{color:rgba(255,255,255,.75);}
+.gbt.active{color:#fff;border-bottom-color:var(--rust);}
+
+/* ── SECTIONS ─────────────────────────────────────────── */
+.sec{display:none;}.sec.active{display:block;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 120px;}
+
+/* ── SECTION HEADER ───────────────────────────────────── */
+.sec-head{padding:52px 0 32px;border-bottom:3px solid var(--ink);margin-bottom:28px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;}
+.sec-head.solo{grid-template-columns:1fr;}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(38px,7vw,68px);font-weight:800;line-height:.9;letter-spacing:-.02em;}
+.sec-title .ac{color:var(--rust);}
+.target-box{border:1.5px solid var(--ink);padding:12px 18px;border-radius:4px;}
+.trow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink2);line-height:1.8;}
+.tnum{font-size:18px;color:var(--rust);margin-right:4px;}
+
+/* ── WEEK TABS ────────────────────────────────────────── */
+.wtabs{display:flex;border-bottom:1.5px solid var(--rule);margin-bottom:24px;overflow-x:auto;scrollbar-width:none;}
+.wtabs::-webkit-scrollbar{display:none;}
+.wbt{flex-shrink:0;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:13px 22px;border:none;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;transition:all .15s;white-space:nowrap;}
+.wbt:hover{color:var(--ink);}
+.wbt.active{color:var(--ink);border-bottom-color:var(--rust);}
+.wpanel{display:none;}.wpanel.active{display:block;animation:up .25s ease;}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── LEGEND ───────────────────────────────────────────── */
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:16px;padding:10px 14px;background:var(--paper2);border-radius:6px;border:1px solid var(--rule);}
+.li{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);}
+.pill{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:100px;}
+.pill-b{background:var(--b-bg);color:var(--b-col);}
+.pill-l{background:var(--l-bg);color:var(--l-col);}
+.pill-d{background:var(--d-bg);color:var(--d-col);}
+.pill-batch{background:var(--batch-bg);color:var(--batch-col);}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+/* ── NOTE STRIP ───────────────────────────────────────── */
+.note{margin-bottom:20px;padding:12px 16px;border-left:3px solid var(--rust);background:var(--rust-pale);font-size:13px;color:var(--ink2);font-style:italic;border-radius:0 6px 6px 0;}
+
+/* ── DAY BLOCK ────────────────────────────────────────── */
+.day-block{display:grid;grid-template-columns:68px 1fr;margin-bottom:3px;border:1.5px solid var(--rule);border-radius:6px;overflow:hidden;}
+.day-spine{background:var(--paper2);border-right:1.5px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;gap:4px;}
+.spine-day{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);}
+.spine-badge{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:8px;margin-top:6px;}
+.badge-ok{background:var(--ok-bg);color:var(--ok);}
+.spine-tot{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.4;}
+.meals-col{display:flex;flex-direction:column;}
+
+/* ── MEAL ROW ─────────────────────────────────────────── */
+.meal-row{display:grid;grid-template-columns:86px 1fr;border-bottom:1px solid var(--rule);}
+.meal-row:last-child{border-bottom:none;}
+.meal-label{padding:12px 10px;border-right:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding-top:14px;}
+.macro-stack{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2px;}
+.mn{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;line-height:1;}
+.mu{font-family:'JetBrains Mono',monospace;font-size:7px;font-weight:300;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;}
+.mdiv{width:18px;height:1px;background:var(--rule);margin:2px 0;}
+.ng{color:var(--ok);}.na{color:var(--rust);}
+.meal-body{padding:12px 16px;}
+.meal-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px;line-height:1.2;}
+.meal-desc{font-size:12px;font-weight:300;font-style:italic;color:var(--muted);line-height:1.5;margin-bottom:6px;}
+
+/* ── BATCH BADGE ──────────────────────────────────────── */
+.batch-badge{display:inline-flex;align-items:center;gap:4px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--batch-col);background:var(--batch-bg);padding:2px 8px;border-radius:100px;margin-bottom:5px;}
+.boost-badge{display:inline-flex;align-items:center;gap:4px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ok);background:var(--ok-bg);padding:2px 8px;border-radius:100px;margin-bottom:5px;margin-left:4px;}
+.keys{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;}
+.ki{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--ink2);background:var(--paper2);border:1px solid var(--rule);padding:1px 7px;border-radius:100px;}
+
+/* ── DAY FOOTER ───────────────────────────────────────── */
+.day-footer{display:flex;align-items:center;justify-content:flex-end;gap:20px;padding:7px 14px;background:var(--paper2);border-top:1px solid var(--rule);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);}
+.dti{display:flex;align-items:center;gap:5px;}
+.dtn{font-size:12px;font-weight:400;}
+.dg{color:var(--ok);}.da{color:var(--rust);}
+
+/* ── BATCH SUMMARY PANEL ──────────────────────────────── */
+.batch-panel{border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-top:20px;}
+.batch-panel-head{background:var(--paper2);padding:13px 18px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:10px;}
+.bph-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;}
+.bph-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-left:auto;}
+.batch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));}
+.batch-item{padding:14px 16px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.bi-t{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px;}
+.bi-d{font-size:11px;font-weight:300;font-style:italic;color:var(--muted);line-height:1.5;}
+.bi-days{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--faint);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;}
+
+/* ── SNACK TABS ───────────────────────────────────────── */
+.snack-tabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap;}
+.stab{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 20px;border-radius:100px;border:1.5px solid var(--rule);background:white;color:var(--muted);cursor:pointer;transition:all .18s;}
+.stab:hover{border-color:var(--faint);color:var(--ink);}
+.stab.sw1.active{background:var(--w1p);border-color:var(--w1);color:var(--w1);}
+.stab.sw2.active{background:var(--w2p);border-color:var(--w2);color:var(--w2);}
+.stab.sw3.active{background:var(--w3p);border-color:var(--w3);color:var(--w3);}
+.snack-panel{display:none;}.snack-panel.active{display:block;animation:up .25s ease;}
+.snack-trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px;}
+
+/* ── SNACK CARD ───────────────────────────────────────── */
+.sc{border-radius:12px;overflow:hidden;border:1.5px solid var(--rule);background:white;display:flex;flex-direction:column;}
+.sc-head{padding:18px 20px 14px;position:relative;}
+.sc-num{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;line-height:1;opacity:.07;position:absolute;top:8px;right:12px;pointer-events:none;}
+.sc-cat{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.cat-dot{width:7px;height:7px;border-radius:50%;display:inline-block;}
+.sc-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:6px;}
+.sc-tag{font-size:12px;font-weight:300;font-style:italic;color:var(--muted);line-height:1.5;}
+.snut-row{display:flex;border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);}
+.snut{flex:1;padding:9px 6px;text-align:center;border-right:1px solid var(--rule);}
+.snut:last-child{border-right:none;}
+.snut-val{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;display:block;line-height:1;margin-bottom:1px;}
+.snut-lbl{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.3;}
+.sc-body{padding:16px 18px;flex:1;}
+.sc-sec{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:7px;}
+.sc-sec::after{content:'';flex:1;height:1px;background:var(--rule);}
+.ing-list{list-style:none;margin-bottom:12px;}
+.ing-list li{font-size:12px;font-weight:300;color:var(--ink2);padding:3px 0;border-bottom:1px dashed var(--rule);display:flex;justify-content:space-between;gap:8px;line-height:1.4;}
+.ing-list li:last-child{border-bottom:none;}
+.iq{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap;}
+.step-list{list-style:none;counter-reset:s;margin-bottom:12px;}
+.step-list li{counter-increment:s;font-size:12px;font-weight:300;color:var(--ink2);padding:4px 0 4px 24px;position:relative;line-height:1.55;border-bottom:1px solid var(--rule);}
+.step-list li:last-child{border-bottom:none;}
+.step-list li::before{content:counter(s);position:absolute;left:0;top:5px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:17px;text-align:center;}
+.sc-batch{margin:0 18px 14px;border-radius:8px;padding:10px 12px;}
+.sc-batch-t{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;}
+.sc-batch-d{font-size:11px;font-weight:300;line-height:1.5;}
+.sc-serve{padding:10px 18px 14px;font-size:11px;font-style:italic;font-weight:300;color:var(--muted);border-top:1px solid var(--rule);margin-top:auto;line-height:1.5;}
+.sc-serve strong{font-style:normal;font-weight:600;color:var(--ink2);}
+
+/* week colour variants for snacks */
+.sw1 .sc-head{background:var(--w1p);}
+.sw1 .sc-num,.sw1 .sc-cat,.sw1 .snut-val{color:var(--w1);}
+.sw1 .cat-dot{background:var(--w1);}
+.sw1 .step-list li::before{background:var(--w1p);color:var(--w1);}
+.sw1 .sc-batch{background:var(--w1p);}
+.sw1 .sc-batch-t{color:var(--w1);}
+.sw2 .sc-head{background:var(--w2p);}
+.sw2 .sc-num,.sw2 .sc-cat,.sw2 .snut-val{color:var(--w2);}
+.sw2 .cat-dot{background:var(--w2);}
+.sw2 .step-list li::before{background:var(--w2p);color:var(--w2);}
+.sw2 .sc-batch{background:var(--w2p);}
+.sw2 .sc-batch-t{color:var(--w2);}
+.sw3 .sc-head{background:var(--w3p);}
+.sw3 .sc-num,.sw3 .sc-cat,.sw3 .snut-val{color:var(--w3);}
+.sw3 .cat-dot{background:var(--w3);}
+.sw3 .step-list li::before{background:var(--w3p);color:var(--w3);}
+.sw3 .sc-batch{background:var(--w3p);}
+.sw3 .sc-batch-t{color:var(--w3);}
+
+/* ── THIS WEEK PAGE ────────────────────────────────────── */
+.tw-header {
+  padding: 52px 0 28px;
+  border-bottom: 3px solid var(--ink);
+  margin-bottom: 32px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
+.tw-header-left {}
+.tw-title { font-family:'Syne',sans-serif; font-size:clamp(38px,7vw,68px); font-weight:800; line-height:.9; letter-spacing:-.02em; }
+.tw-title .ac { color:var(--rust); }
+.tw-meta { margin-top: 12px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+.tw-week-badge {
+  font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:400;
+  letter-spacing:.1em; text-transform:uppercase;
+  padding:5px 14px; border-radius:100px;
+  border:1.5px solid var(--rust); color:var(--rust); background:var(--rust-pale);
+}
+.tw-date-range { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); }
+
+/* Today strip */
+.tw-today-strip {
+  background: var(--rust); color:white;
+  border-radius:8px; padding:10px 18px; margin-bottom:20px;
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.tw-today-day { font-family:'Syne',sans-serif; font-size:16px; font-weight:800; }
+.tw-today-meals { font-family:'JetBrains Mono',monospace; font-size:11px; opacity:.85; }
+
+/* Day cards grid */
+.tw-grid {
+  display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin-bottom:32px;
+}
+.tw-day-col {
+  border:1.5px solid var(--rule); border-radius:8px; overflow:hidden;
+  display:flex; flex-direction:column;
+  transition: box-shadow .15s;
+}
+.tw-day-col.is-today {
+  border-color:var(--rust); box-shadow:0 0 0 2px var(--rust);
+}
+.tw-day-col.is-past { opacity:.5; }
+
+.tw-day-head {
+  padding:8px 8px 6px; background:var(--paper2);
+  border-bottom:1px solid var(--rule); text-align:center;
+}
+.tw-day-name { font-family:'Syne',sans-serif; font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2); }
+.tw-day-date { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--muted); margin-top:1px; }
+.tw-day-col.is-today .tw-day-head { background:var(--rust); }
+.tw-day-col.is-today .tw-day-name,
+.tw-day-col.is-today .tw-day-date { color:white; }
+
+.tw-meal-slot {
+  padding:6px 7px; border-bottom:1px solid var(--rule); font-size:10px; line-height:1.35;
+  display:flex; flex-direction:column; gap:2px;
+}
+.tw-meal-slot:last-child { border-bottom:none; flex:1; }
+.tw-slot-type { font-family:'JetBrains Mono',monospace; font-size:7px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:1px; }
+.tw-slot-name { font-family:'Newsreader',serif; font-size:10px; font-weight:500; color:var(--ink); line-height:1.3; }
+.tw-slot-batch { font-family:'JetBrains Mono',monospace; font-size:7px; color:var(--batch-col); background:var(--batch-bg); padding:1px 5px; border-radius:100px; display:inline-block; margin-top:1px; width:fit-content; }
+.tw-slot-prot { font-family:'JetBrains Mono',monospace; font-size:8px; color:var(--ok); }
+
+/* Day detail panel */
+.tw-detail { background:white; border:1.5px solid var(--rule); border-radius:10px; overflow:hidden; margin-bottom:24px; }
+.tw-detail-head {
+  display:flex; align-items:center; gap:16px;
+  padding:16px 20px; background:var(--paper2); border-bottom:1.5px solid var(--rule);
+}
+.tw-detail-day { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; color:var(--ink); }
+.tw-detail-date { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); }
+.tw-detail-total { margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); }
+.tw-detail-total strong { color:var(--ok); }
+.tw-detail-meals { display:flex; flex-direction:column; }
+.tw-detail-meal { display:grid; grid-template-columns:88px 1fr; border-bottom:1px solid var(--rule); }
+.tw-detail-meal:last-child { border-bottom:none; }
+.tw-dm-label { padding:14px 12px; border-right:1px solid var(--rule); display:flex; flex-direction:column; align-items:center; gap:4px; padding-top:16px; }
+.tw-dm-body { padding:14px 18px; }
+.tw-dm-name { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--ink); margin-bottom:3px; }
+.tw-dm-desc { font-size:12px; font-weight:300; font-style:italic; color:var(--muted); line-height:1.5; margin-bottom:6px; }
+
+/* No week message */
+.tw-no-week { text-align:center; padding:60px 20px; }
+.tw-no-week h3 { font-family:'Playfair Display',serif; font-size:28px; color:var(--muted); margin-bottom:8px; }
+.tw-no-week p { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--faint); }
+
+/* Snack sidebar in this week */
+.tw-snacks-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:24px; }
+.tw-snack-mini { background:var(--paper2); border:1px solid var(--rule); border-radius:8px; padding:12px 14px; }
+.tw-snack-mini-num { font-family:'Playfair Display',serif; font-size:11px; color:var(--rust); opacity:.5; }
+.tw-snack-mini-name { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; color:var(--ink); margin:2px 0 4px; line-height:1.2; }
+.tw-snack-mini-prot { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--ok); }
+.tw-snack-mini-batch { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--muted); margin-top:3px; }
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media(max-width:900px){
+  .snack-trio{grid-template-columns:1fr 1fr;}
+  .tw-grid{grid-template-columns:repeat(4,1fr); gap:4px;}
+  .tw-snacks-row{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:640px){
+  .sec-head{grid-template-columns:1fr;}
+  .day-block{grid-template-columns:48px 1fr;}
+  .meal-row{grid-template-columns:72px 1fr;}
+  .snack-trio{grid-template-columns:1fr;}
+  .gnav-brand{display:none;}
+  .batch-grid{grid-template-columns:1fr 1fr;}
+  .tw-grid{grid-template-columns:repeat(2,1fr);}
+  .tw-snacks-row{grid-template-columns:1fr;}
+  .tw-detail-meal{grid-template-columns:72px 1fr;}
+  .tw-header{flex-direction:column; align-items:flex-start;}
+}
+/* ── SHOPPING LIST ─────────────────────────────────────── */
+.sl-header { padding:52px 0 32px; border-bottom:3px solid var(--ink); margin-bottom:32px; display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.sl-title { font-family:'Syne',sans-serif; font-size:clamp(38px,7vw,68px); font-weight:800; line-height:.9; letter-spacing:-.02em; }
+.sl-title .ac { color:var(--rust); }
+.sl-week-tabs { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
+.sl-tab { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:9px 20px; border-radius:100px; border:1.5px solid var(--rule); background:white; color:var(--muted); cursor:pointer; transition:all .18s; }
+.sl-tab:hover { border-color:var(--faint); color:var(--ink); }
+.sl-tab.active { background:var(--ink); border-color:var(--ink); color:white; }
+.sl-panel { display:none; } .sl-panel.active { display:block; animation:up .25s ease; }
+.sl-progress { display:flex; align-items:center; gap:14px; margin-bottom:24px; padding:12px 16px; background:var(--paper2); border-radius:8px; border:1px solid var(--rule); }
+.sl-prog-label { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); flex-shrink:0; }
+.sl-prog-track { flex:1; height:6px; background:var(--rule); border-radius:3px; overflow:hidden; }
+.sl-prog-fill { height:100%; background:var(--ok); border-radius:3px; transition:width .3s; }
+.sl-prog-count { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:400; color:var(--ink); flex-shrink:0; }
+.sl-staples-note { margin-bottom:24px; padding:12px 16px; border-left:3px solid var(--forest); background:var(--forest-pale); font-size:13px; color:var(--ink2); font-style:italic; border-radius:0 6px 6px 0; }
+.sl-section { margin-bottom:24px; }
+.sl-section-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; padding-bottom:8px; border-bottom:1.5px solid var(--rule); }
+.sl-section-icon { font-size:18px; }
+.sl-section-title { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--ink); }
+.sl-section-count { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); margin-left:auto; }
+.sl-items { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.sl-item { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:8px; background:white; border:1.5px solid transparent; cursor:pointer; transition:all .15s; user-select:none; }
+.sl-item:hover { border-color:var(--rule); }
+.sl-item.checked { background:var(--forest-pale); border-color:var(--forest); opacity:.6; }
+.sl-checkbox { width:18px; height:18px; border-radius:5px; border:2px solid var(--faint); flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center; transition:all .15s; background:white; }
+.sl-item.checked .sl-checkbox { background:var(--ok); border-color:var(--ok); }
+.sl-check-mark { color:white; font-size:11px; display:none; }
+.sl-item.checked .sl-check-mark { display:block; }
+.sl-item-body { flex:1; min-width:0; }
+.sl-item-name { font-size:13px; font-weight:500; color:var(--ink); line-height:1.3; }
+.sl-item.checked .sl-item-name { text-decoration:line-through; color:var(--muted); }
+.sl-item-qty { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); margin-top:1px; }
+.sl-item-use { font-size:10px; color:var(--rust); margin-top:2px; font-style:italic; }
+@media(max-width:600px) { .sl-items { grid-template-columns:1fr; } .sl-header { flex-direction:column; align-items:flex-start; } }
+</style>
+</head>
+<body>
+
+<nav class="gnav">
+  <div class="gnav-brand">🌱 Meal Plan</div>
+  <div class="gnav-tabs">
+    <button class="gbt active" onclick="showSec('thisweek',this)">📆 This Week</button>
+    <button class="gbt" onclick="showSec('shopping',this)">🛒 Shopping</button>
+    <button class="gbt" onclick="showSec('meals',this)">📅 All Meals</button>
+    <button class="gbt" onclick="showSec('snacks',this)">🍎 Snacks</button>
+  </div>
+</nav>
+
+<!-- ══ THIS WEEK SECTION ═══════════════════════════════════ -->
+<div class="sec active" id="sec-thisweek">
+<div class="wrap">
+  <div class="tw-header">
+    <div class="tw-header-left">
+      <div class="kicker">your rotation · 3-week cycle from 21 Apr 2025</div>
+      <div class="tw-title">THIS<br><span class="ac">WEEK</span></div>
+      <div class="tw-meta">
+        <span class="tw-week-badge" id="tw-week-label">Week —</span>
+        <span class="tw-date-range" id="tw-date-range">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tw-today-banner"></div>
+  <div id="tw-week-grid"></div>
+  <div id="tw-day-detail"></div>
+  <div id="tw-snacks-section"></div>
+</div>
+</div>
+
+<!-- ══ SHOPPING LIST SECTION ══════════════════════════════ -->
+<div class="sec" id="sec-shopping">
+<div class="wrap">
+  <div class="sl-header">
+    <div>
+      <div class="kicker">non-staples only · family of four · weekly quantities</div>
+      <div class="sl-title">SHOPPING<br><span class="ac">LIST</span></div>
+    </div>
+  </div>
+
+  <div class="sl-week-tabs">
+    <button class="sl-tab active" onclick="showSL(1,this)">Week 1 — Wraps & Soups</button>
+    <button class="sl-tab" onclick="showSL(2,this)">Week 2 — Rice & Noodles</button>
+    <button class="sl-tab" onclick="showSL(3,this)">Week 3 — Burritos & Broths</button>
+  </div>
+
+  <div id="sl1" class="sl-panel active"></div>
+  <div id="sl2" class="sl-panel"></div>
+  <div id="sl3" class="sl-panel"></div>
+</div>
+</div>
+
+<!-- ══ MEALS SECTION ══════════════════════════════════════ -->
+<div class="sec" id="sec-meals">
+<div class="wrap">
+  <div class="sec-head">
+    <div>
+      <div class="kicker">3-week rotation · family of four · all lunches & dinners batch cooked × 2 days</div>
+      <div class="sec-title">MEAL<br>PLAN<br><span class="ac">VERIFIED</span></div>
+    </div>
+    <div class="target-box">
+      <div class="trow"><span class="tnum">2,000</span>kcal / day</div>
+      <div class="trow"><span class="tnum">150g</span>protein / day</div>
+      <div class="trow"><span class="tnum">40g+</span>protein / meal</div>
+    </div>
+  </div>
+
+  <div class="wtabs">
+    <button class="wbt active" onclick="showW('m',1,this)">Week 1 — Wraps & Soups</button>
+    <button class="wbt" onclick="showW('m',2,this)">Week 2 — Rice & Noodles</button>
+    <button class="wbt" onclick="showW('m',3,this)">Week 3 — Burritos & Broths</button>
+  </div>
+
+  <div class="legend">
+    <span class="li"><span class="pill pill-b">Breakfast</span></span>
+    <span class="li"><span class="pill pill-l">Lunch</span></span>
+    <span class="li"><span class="pill pill-d">Dinner</span></span>
+    <span class="li"><span class="pill pill-batch">🍳 batch cook</span> eaten both days</span>
+    <span class="li"><span class="dot" style="background:var(--ok-bg);border:1.5px solid var(--ok)"></span> ≥40g protein ✓</span>
+    <span class="li" style="margin-left:auto">Left column = per serving</span>
+  </div>
+
+  <div class="note">Every lunch and dinner is batch cooked and eaten across two consecutive days. Cook once on the first day — reheat on the second. Breakfast is the same every day: scrambled tofu on protein bread, batch made in blocks of 3.</div>
+
+  <div id="mp1" class="wpanel active"></div>
+  <div id="mp2" class="wpanel"></div>
+  <div id="mp3" class="wpanel"></div>
+</div>
+</div>
+
+<!-- ══ SNACKS SECTION ═════════════════════════════════════ -->
+<div class="sec" id="sec-snacks">
+<div class="wrap">
+  <div class="sec-head solo">
+    <div>
+      <div class="kicker">3 snacks per week · batch made Sundays · all from staples · high protein</div>
+      <div class="sec-title">WEEKLY<br><span class="ac">SNACKS</span></div>
+    </div>
+  </div>
+
+  <div class="snack-tabs">
+    <button class="stab sw1 active" onclick="showW('s',1,this)">Week 1</button>
+    <button class="stab sw2" onclick="showW('s',2,this)">Week 2</button>
+    <button class="stab sw3" onclick="showW('s',3,this)">Week 3</button>
+  </div>
+
+  <div id="sp1" class="snack-panel active sw1"></div>
+  <div id="sp2" class="snack-panel sw2"></div>
+  <div id="sp3" class="snack-panel sw3"></div>
+</div>
+</div>
+
+<script>
+// ── NAV ───────────────────────────────────────────────────
+function showSec(id, btn) {
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.gbt').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'thisweek') renderThisWeek();
+}
+function showW(prefix, n, btn) {
+  const panels = document.querySelectorAll('#'+prefix+'p1, #'+prefix+'p2, #'+prefix+'p3');
+  panels.forEach((p,i)=>p.classList.toggle('active',i===n-1));
+  btn.closest('.wtabs, .snack-tabs').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===n-1));
+}
+
+// ── THIS WEEK ─────────────────────────────────────────────
+const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DAY_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const WEEK_THEMES = ['Wraps & Soups','Rice & Noodles','Burritos & Broths'];
+
+// Hard-coded start: Monday 21 April 2025
+const START_DATE = new Date(2025, 3, 21); // month is 0-indexed
+
+function getWeekForDate(targetDate, startDate) {
+  // How many days since start?
+  const startMs = Date.UTC(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+  const targetMs = Date.UTC(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+  const diffDays = Math.floor((targetMs - startMs) / 86400000);
+  if (diffDays < 0) return null; // before start
+  const weekIndex = Math.floor(diffDays / 7) % 3; // 0,1,2 cycling
+  const dayIndex  = diffDays % 7;                  // 0=Mon … 6=Sun
+  return { weekIndex, dayIndex, totalWeekNum: Math.floor(diffDays / 7) + 1 };
+}
+
+function fmtDate(d) {
+  return d.toLocaleDateString('en-GB', { day:'numeric', month:'short' });
+}
+
+function fmtDateFull(d) {
+  return d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
+}
+
+function renderThisWeek() {
+  const startDate = START_DATE;
+
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  // Find current week's Monday
+  const todayDow = today.getDay();
+  const mondayOffset = todayDow === 0 ? -6 : 1 - todayDow;
+  const thisMonday = new Date(today);
+  thisMonday.setDate(today.getDate() + mondayOffset);
+
+  const weekInfo = getWeekForDate(thisMonday, startDate);
+  const weekIndex = weekInfo ? weekInfo.weekIndex : null;
+  const totalWeekNum = weekInfo ? weekInfo.totalWeekNum : null;
+
+  // Header
+  const thisSunday = new Date(thisMonday); thisSunday.setDate(thisMonday.getDate() + 6);
+  document.getElementById('tw-date-range').textContent =
+    `${fmtDate(thisMonday)} — ${fmtDate(thisSunday)}`;
+
+  if (weekIndex === null) {
+    document.getElementById('tw-week-label').textContent = 'Before rotation';
+    document.getElementById('tw-today-banner').innerHTML = '';
+    document.getElementById('tw-week-grid').innerHTML = `
+      <div class="tw-no-week">
+        <h3>Rotation hasn't started yet</h3>
+        <p>Week 1 begins ${fmtDate(startDate)}. Change the start date to see a week.</p>
+      </div>`;
+    document.getElementById('tw-day-detail').innerHTML = '';
+    document.getElementById('tw-snacks-section').innerHTML = '';
+    return;
+  }
+
+  const weekData = weeks[weekIndex];
+  document.getElementById('tw-week-label').textContent =
+    `Week ${weekIndex+1} of 3 · Rotation #${totalWeekNum} · ${WEEK_THEMES[weekIndex]}`;
+
+  // Today banner
+  const todayInfo = getWeekForDate(today, startDate);
+  const bannerEl = document.getElementById('tw-today-banner');
+  if (todayInfo && todayInfo.weekIndex === weekIndex) {
+    const todayDayData = weekData[todayInfo.dayIndex];
+    const todayMeals = todayDayData.meals.map(m=>`${m.type==='B'?'Breakfast':m.type==='L'?'Lunch':'Dinner'}: ${m.name}`).join(' · ');
+    bannerEl.innerHTML = `
+      <div class="tw-today-strip">
+        <span class="tw-today-day">Today — ${DAY_NAMES[today.getDay()]}, ${fmtDate(today)}</span>
+        <span class="tw-today-meals">${todayMeals}</span>
+      </div>`;
+  } else {
+    bannerEl.innerHTML = `
+      <div class="tw-today-strip" style="background:var(--muted)">
+        <span class="tw-today-day">Today is outside this week's rotation window</span>
+        <span class="tw-today-meals">Showing: ${fmtDate(thisMonday)} – ${fmtDate(thisSunday)}</span>
+      </div>`;
+  }
+
+  // Week grid
+  const gridEl = document.getElementById('tw-week-grid');
+  let gridHTML = '<div class="tw-grid">';
+  weekData.forEach((dayObj, di) => {
+    const dayDate = new Date(thisMonday); dayDate.setDate(thisMonday.getDate() + di);
+    const isToday = dayDate.getTime() === today.getTime();
+    const isPast  = dayDate < today;
+    let cls = 'tw-day-col';
+    if (isToday) cls += ' is-today';
+    else if (isPast) cls += ' is-past';
+
+    const mealsHTML = dayObj.meals.map(m => {
+      const typeLabel = m.type==='B'?'Breakfast':m.type==='L'?'Lunch':'Dinner';
+      const shortName = m.name.length > 28 ? m.name.slice(0,26)+'…' : m.name;
+      return `<div class="tw-meal-slot">
+        <span class="tw-slot-type">${typeLabel}</span>
+        <span class="tw-slot-name">${shortName}</span>
+        <span class="tw-slot-prot">${m.prot}g protein</span>
+        ${m.day2?'<span class="tw-slot-batch">♻️ reheat</span>':'<span class="tw-slot-batch">🍳 cook</span>'}
+      </div>`;
+    }).join('');
+
+    gridHTML += `
+      <div class="${cls}" style="cursor:pointer" onclick="showDayDetail(${di})">
+        <div class="tw-day-head">
+          <div class="tw-day-name">${DAY_SHORT[dayDate.getDay()]}</div>
+          <div class="tw-day-date">${fmtDate(dayDate)}</div>
+        </div>
+        ${mealsHTML}
+      </div>`;
+  });
+  gridHTML += '</div>';
+  gridEl.innerHTML = gridHTML;
+  gridEl.dataset.weekIndex = weekIndex;
+
+  // Auto-show today's detail, or Monday if today not in this week
+  const autoDay = (todayInfo && todayInfo.weekIndex === weekIndex) ? todayInfo.dayIndex : 0;
+  showDayDetail(autoDay);
+
+  // Snacks for this week
+  renderThisWeekSnacks(weekIndex);
+}
+
+function showDayDetail(dayIndex) {
+  const weekIndex = parseInt(document.getElementById('tw-week-grid').dataset.weekIndex);
+  if (isNaN(weekIndex)) return;
+  const dayObj = weeks[weekIndex][dayIndex];
+  const startDate = START_DATE;
+
+  // Find actual date for this day
+  const today = new Date(); today.setHours(0,0,0,0);
+  const todayDow = today.getDay();
+  const mondayOffset = todayDow === 0 ? -6 : 1 - todayDow;
+  const thisMonday = new Date(today); thisMonday.setDate(today.getDate() + mondayOffset);
+  const dayDate = new Date(thisMonday); dayDate.setDate(thisMonday.getDate() + dayIndex);
+
+  const dayProt = dayObj.meals.reduce((a,m)=>a+m.prot,0);
+  const dayKcal = dayObj.meals.reduce((a,m)=>a+m.kcal,0);
+
+  const mealsHTML = dayObj.meals.map(m => {
+    const tk = m.type==='B'?'b':m.type==='L'?'l':'d';
+    const label = m.type==='B'?'Breakfast':m.type==='L'?'Lunch':'Dinner';
+    const pc = m.prot>=50?'ng':m.prot>=40?'na':'';
+    return `<div class="tw-detail-meal">
+      <div class="tw-dm-label">
+        <span class="pill pill-${tk}">${label}</span>
+        <div class="macro-stack">
+          <span class="mn ${pc}">${m.prot}g</span>
+          <span class="mu">protein</span>
+          <div class="mdiv"></div>
+          <span class="mn" style="font-size:11px;color:var(--muted)">${m.kcal}</span>
+          <span class="mu">kcal</span>
+        </div>
+      </div>
+      <div class="tw-dm-body">
+        <div class="tw-dm-name">${m.name}</div>
+        <div class="tw-dm-desc">${m.desc}</div>
+        <span class="batch-badge">🍳 ${m.batch}</span>${m.day2?'<span class="boost-badge">♻️ day 2 reheat</span>':''}
+        <div class="keys">${m.keys.map(k=>`<span class="ki">${k}</span>`).join('')}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const kcalCls = Math.abs(dayKcal-2000)<=200?'dg':'da';
+  const protCls = dayProt>=150?'dg':dayProt>=130?'da':'';
+
+  document.getElementById('tw-day-detail').innerHTML = `
+    <div class="tw-detail">
+      <div class="tw-detail-head">
+        <span class="tw-detail-day">${dayObj.day}</span>
+        <span class="tw-detail-date">${fmtDateFull(dayDate)}</span>
+        <span class="tw-detail-total">
+          <strong class="${kcalCls}">${dayKcal} kcal</strong> &nbsp;·&nbsp;
+          <strong class="${protCls}">${dayProt}g protein</strong>
+        </span>
+      </div>
+      <div class="tw-detail-meals">${mealsHTML}</div>
+    </div>`;
+}
+
+function renderThisWeekSnacks(weekIndex) {
+  const weekSnacks = snacks[weekIndex];
+  const themes = ['terracotta','forest green','indigo'];
+  let html = `
+    <div style="margin-top:8px">
+      <div class="kicker" style="margin-bottom:12px">Week ${weekIndex+1} snacks — batch cook Sunday</div>
+      <div class="tw-snacks-row">
+        ${weekSnacks.map((s,i)=>`
+          <div class="tw-snack-mini">
+            <div class="tw-snack-mini-num">Snack ${s.num}</div>
+            <div class="tw-snack-mini-name">${s.name}</div>
+            <div class="tw-snack-mini-prot">${s.prot} protein · ${s.kcal} kcal per serving</div>
+            <div class="tw-snack-mini-batch">${s.batch}</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  document.getElementById('tw-snacks-section').innerHTML = html;
+}
+
+// Render on load
+document.addEventListener('DOMContentLoaded', renderThisWeek);
+
+// ── MEAL DATA ─────────────────────────────────────────────
+// batch: which recipe this is part of (label shown as badge)
+// day2: true = this is the reheated second day
+const weeks = [
+ // ─── WEEK 1 ───────────────────────────────────────────
+ [
+  { day:"Monday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"300g firm tofu scrambled with turmeric, nooch, black salt, kale. 2 slices seeded protein bread. Sprinkle 1 tbsp sesame seeds over the top — significant calcium boost. Make a 3-block batch — reheat Tue & Wed.",
+      kcal:740, prot:55, batch:"Tofu batch (×3 days)", day2:false,
+      keys:["firm tofu 300g","nooch 20g","seeded bread 100g","kale","sesame seeds 1 tbsp","turmeric"] },
+    { type:"L", name:"Miso-Style Tofu & Kale Noodle Broth",
+      desc:"Deeply savoury broth: vegetable stock, Marmite, soy sauce, ginger, garlic. 150g firm tofu added to broth, 100g edamame, 100g rice noodles, shredded kale, spring onion. Cashews 30g and 1 tbsp sesame seeds on top. Batch covers Mon AND Tue — kale wilts into the broth beautifully on day two.",
+      kcal:870, prot:48, batch:"Tofu broth (Mon+Tue)", day2:false,
+      keys:["firm tofu 150g","rice noodles 100g dry","edamame 100g","kale","marmite","soy sauce","cashews 30g","sesame seeds 1 tbsp"] },
+    { type:"D", name:"Lentil Burgers & Sweet Potato Wedges",
+      desc:"Green lentil & oat patties (160g dry lentils, 60g oats per person), wholemeal buns, chipotle cashew mayo, salad. Roast a double tray of sweet potato wedges. Tahini drizzle over the wedges adds calcium.",
+      kcal:980, prot:58, batch:"Lentil burgers (Mon+Tue)", day2:false,
+      keys:["green lentils 160g dry","oats 60g","cashews 40g","nooch 2 tbsp","buns x2","sweet potato","tahini drizzle"] }
+  ]},
+  { day:"Tuesday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Reheat Monday's tofu batch. Toast bread fresh. Cherry tomatoes and chives. Sesame seeds again — make it a daily habit.",
+      kcal:740, prot:55, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","cherry tomatoes","sesame seeds 1 tbsp"] },
+    { type:"L", name:"Miso-Style Tofu & Kale Noodle Broth",
+      desc:"Monday's broth reheated — the flavour concentrates overnight. Add a fresh handful of kale and a squeeze of lime to revive it.",
+      kcal:870, prot:48, batch:"Tofu broth (Mon+Tue)", day2:true,
+      keys:["tofu broth (batch)","kale (fresh handful)","lime","sesame seeds"] },
+    { type:"D", name:"Lentil Burgers & Sweet Potato Wedges",
+      desc:"Reheat Monday's patties in a hot pan or oven at 180°C for 10 minutes. Reheat wedges on a tray. Fresh salad leaves and tahini drizzle.",
+      kcal:980, prot:58, batch:"Lentil burgers (Mon+Tue)", day2:true,
+      keys:["lentil patties (batch)","buns x2","sweet potato (batch)","salad","tahini drizzle"] }
+  ]},
+  { day:"Wednesday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Last of Monday's tofu batch. Add wilted kale and roasted cherry tomatoes.",
+      kcal:720, prot:54, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","kale"] },
+    { type:"L", name:"Lentil Burger Crumble Pitta",
+      desc:"Monday's leftover lentil patties crumbled into warm pitta with shredded cabbage, grated carrot, and a peanut-lime drizzle. 100g edamame on the side. No new cooking — pure batch payoff.",
+      kcal:790, prot:44, batch:"Lentil burger batch (Mon+Tue+Wed L)", day2:true,
+      keys:["lentil patties (batch)","pitta x1","edamame 100g","peanut butter 2 tbsp","cabbage","carrot"] },
+    { type:"D", name:"Baked Falafel Plates with Quinoa Tabbouleh",
+      desc:"Oven-bake 40 falafel balls (350g chickpeas). 120g dry quinoa tabbouleh. Blended hummus. Warm flatbreads. Double batch — Wed dinner AND Thu dinner. Thu lunch wraps also come from this batch.",
+      kcal:1060, prot:51, batch:"Falafel batch (Wed D + Thu D + Thu L)", day2:false,
+      keys:["chickpeas 350g total","quinoa 120g dry","tahini 3 tbsp","parsley","flatbreads"] }
+  ]},
+  { day:"Thursday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Fresh tofu batch mid-week. Diced peppers and spring onions stirred through.",
+      kcal:720, prot:54, batch:"Tofu batch (new)", day2:false,
+      keys:["firm tofu 300g","nooch 20g","seeded bread 100g","red pepper"] },
+    { type:"L", name:"Falafel & Hummus Wraps",
+      desc:"Wednesday's falafel reheated (oven 5 min at 180°C), tucked into wholemeal wraps with hummus, spinach, cucumber, and a 150g edamame side. Lunch is completely different to Wed's falafel dinner plate.",
+      kcal:820, prot:46, batch:"Falafel batch (Wed D + Thu D + Thu L)", day2:true,
+      keys:["falafel (batch)","hummus (batch)","wraps x2","edamame 150g","spinach","cucumber"] },
+    { type:"D", name:"Baked Falafel Plates with Quinoa Tabbouleh",
+      desc:"Reheat remaining falafel. Serve with remaining quinoa tabbouleh, extra hummus, and flatbreads. Dress tabbouleh fresh with a squeeze of lemon.",
+      kcal:1060, prot:51, batch:"Falafel batch (Wed D + Thu D + Thu L)", day2:true,
+      keys:["falafel (batch)","quinoa tabbouleh (batch)","hummus (batch)","flatbreads","lemon"] }
+  ]},
+  { day:"Friday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Reheat Thursday's tofu batch. Generous nooch and smoked paprika. Serve with avocado.",
+      kcal:720, prot:54, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","avocado ½"] },
+    { type:"L", name:"Chilli Quinoa Bowl",
+      desc:"Thursday's big-batch chilli reheated over 150g dry quinoa cooked in stock. Spring onion, lime, coriander. Cook double quinoa — covers Fri and Sat.",
+      kcal:930, prot:46, batch:"Chilli bowl (Fri+Sat L)", day2:false,
+      keys:["chilli (Thu batch)","quinoa 150g dry","spring onion","lime","coriander"] },
+    { type:"D", name:"Tempeh Stir-Fry with Soba & Bok Choy",
+      desc:"200g tempeh marinated in tamari-ginger-sesame. Stir-fry with broccoli, bok choy (excellent calcium source — 105mg/100g), snap peas, red pepper. 100g dry soba, 100g edamame. 1 tbsp sesame seeds over the top. Large wok — Fri AND Sat dinner.",
+      kcal:880, prot:67, batch:"Tempeh stir-fry (Fri+Sat)", day2:false,
+      keys:["tempeh 200g","soba 100g dry","edamame 100g","bok choy 150g","broccoli","sesame seeds 1 tbsp","soy sauce","sesame oil"] }
+  ]},
+  { day:"Saturday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Last of Thursday's tofu batch. Weekend version with sautéed mushrooms and kale. Sesame seeds on top.",
+      kcal:740, prot:55, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","mushrooms","kale","sesame seeds 1 tbsp"] },
+    { type:"L", name:"Chilli Quinoa Bowl",
+      desc:"Friday's chilli and quinoa reheated. Top with avocado slices, fresh coriander, and a lime squeeze for a fresher feel second time around.",
+      kcal:930, prot:46, batch:"Chilli bowl (Fri+Sat L)", day2:true,
+      keys:["chilli (batch)","quinoa (batch)","avocado","lime","coriander"] },
+    { type:"D", name:"Tempeh Stir-Fry with Soba & Bok Choy",
+      desc:"Reheat Friday's stir-fry in a hot wok for 3 minutes. Add a splash of soy and fresh spring onion. Extra sesame seeds over the top. Boil fresh soba if noodles have clumped.",
+      kcal:880, prot:67, batch:"Tempeh stir-fry (Fri+Sat)", day2:true,
+      keys:["tempeh (batch)","soba (batch or fresh)","bok choy (batch)","edamame (batch)","sesame seeds","spring onion"] }
+  ]},
+  { day:"Sunday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Bake this week's protein bread loaves while scramble cooks. Make a fresh 3-block tofu batch for the week ahead. Serve with fresh fruit.",
+      kcal:720, prot:54, batch:"Tofu batch (new week)", day2:false,
+      keys:["firm tofu 300g","nooch 20g","seeded bread (fresh bake)","fruit"] },
+    { type:"L", name:"Soba Noodle Leftovers with Edamame",
+      desc:"Any remaining tempeh stir-fry from Friday/Saturday served cold or warmed. Extra 100g edamame, sesame seeds, rice vinegar splash. No cooking on prep day.",
+      kcal:760, prot:56, batch:"Tempeh leftovers", day2:true,
+      keys:["tempeh (batch)","soba (batch)","edamame 100g","sesame seeds","rice vinegar"] },
+    { type:"D", name:"Chickpea & Red Lentil Curry with Brown Rice",
+      desc:"Double batch: 200g chickpeas + 100g dry red lentils (dissolved into sauce) in tomato-coconut base, garam masala, turmeric, ginger, spinach. 150g dry brown rice. This batch carries into Week 2.",
+      kcal:1080, prot:54, batch:"Curry (Sun + Week 2 start)", day2:false,
+      keys:["chickpeas 200g","red lentils 100g dry","brown rice 150g dry","spinach","coconut milk","garam masala"] }
+  ]}
+ ],
+ // ─── WEEK 2 ───────────────────────────────────────────
+ [
+  { day:"Monday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Fresh 3-block tofu batch for the week. Serve with wilted spinach, nooch, and turmeric.",
+      kcal:720, prot:54, batch:"Tofu batch (×3 days)", day2:false,
+      keys:["firm tofu 300g","nooch 20g","seeded bread 100g","spinach"] },
+    { type:"L", name:"Leftover Curry with Brown Rice",
+      desc:"Sunday's chickpea & lentil curry reheated with Monday's brown rice. Quick, zero-effort start to the week.",
+      kcal:1080, prot:54, batch:"Curry (from Week 1 Sun)", day2:true,
+      keys:["curry (batch)","brown rice (batch)","spinach"] },
+    { type:"D", name:"Egg-Fried Style Rice with Tofu & Edamame",
+      desc:"Cook 600g dry brown rice Sunday — day-old is essential. Stir-fry with 200g crumbled tofu, 150g edamame, carrot, spring onion, garlic, soy sauce, sesame oil. Big wok — Mon AND Tue dinner.",
+      kcal:820, prot:50, batch:"Fried rice (Mon+Tue)", day2:false,
+      keys:["brown rice 600g dry (cook Sun)","firm tofu 200g","edamame 150g","carrot","soy sauce","sesame oil"] }
+  ]},
+  { day:"Tuesday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Reheat Monday's batch. Cherry tomatoes and chives.",
+      kcal:720, prot:54, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","cherry tomatoes"] },
+    { type:"L", name:"Peanut Noodles with Tofu & Shredded Veg",
+      desc:"Rice noodles in batch peanut-soy-ginger sauce with 150g firm tofu and 100g edamame. Shredded carrot, broccoli, crushed almonds. Make enough for Tue AND Wed lunch.",
+      kcal:1010, prot:51, batch:"Peanut noodles (Tue+Wed)", day2:false,
+      keys:["rice noodles 100g dry","firm tofu 150g","edamame 100g","peanut butter 4 tbsp","almonds 30g","broccoli","carrot"] },
+    { type:"D", name:"Egg-Fried Style Rice with Tofu & Edamame",
+      desc:"Reheat Monday's fried rice in a very hot dry wok for 3–4 minutes — this crisps it back up. Add a fresh drizzle of sesame oil at the end.",
+      kcal:820, prot:50, batch:"Fried rice (Mon+Tue)", day2:true,
+      keys:["fried rice (batch)","sesame oil drizzle","spring onion"] }
+  ]},
+  { day:"Wednesday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Last of Monday's tofu batch. Wilted kale and roasted tomatoes.",
+      kcal:720, prot:54, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","kale"] },
+    { type:"L", name:"Peanut Noodles with Tofu & Shredded Veg",
+      desc:"Tuesday's noodles served cold or warmed — cold actually works very well. Add a splash of rice vinegar and fresh spring onion to refresh.",
+      kcal:1010, prot:51, batch:"Peanut noodles (Tue+Wed)", day2:true,
+      keys:["peanut noodles (batch)","rice vinegar splash","spring onion"] },
+    { type:"D", name:"Mac & Cheese with Edamame",
+      desc:"Cashew-butternut squash sauce (blend cashews 80g + roasted squash 200g + nooch 4 tbsp + garlic). 120g dry wholemeal macaroni, 100g edamame folded through, breadcrumb top. Make double sauce — Wed AND Thu dinner.",
+      kcal:1070, prot:52, batch:"Mac & cheese (Wed+Thu)", day2:false,
+      keys:["pasta 120g dry","cashews 80g","edamame 100g","nooch 4 tbsp","butternut squash 200g"] }
+  ]},
+  { day:"Thursday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Fresh tofu batch mid-week. Diced red pepper and spring onion.",
+      kcal:720, prot:54, batch:"Tofu batch (new)", day2:false,
+      keys:["firm tofu 300g","nooch 20g","seeded bread 100g","red pepper"] },
+    { type:"L", name:"Butter Bean & Roasted Carrot Wraps",
+      desc:"Smash 200g butter beans with 100g crumbled tofu, roasted cumin carrots (roast Mon, keep in fridge), peanut-ginger drizzle, spinach in wholemeal wraps. Batch bean mix — Thu AND Fri lunch.",
+      kcal:830, prot:43, batch:"Bean wraps (Thu+Fri)", day2:false,
+      keys:["butter beans 200g","firm tofu 100g","roasted carrot","peanut butter 2 tbsp","wraps x2","spinach"] },
+    { type:"D", name:"Mac & Cheese with Edamame",
+      desc:"Reheat Wednesday's cashew sauce in a pan with a splash of oat milk to loosen. Boil fresh pasta (or reheat Wed's). Finish under the grill for a golden top.",
+      kcal:1070, prot:52, batch:"Mac & cheese (Wed+Thu)", day2:true,
+      keys:["cashew sauce (batch)","pasta (fresh or batch)","edamame (batch)","oat milk to loosen"] }
+  ]},
+  { day:"Friday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Reheat Thursday's tofu batch. Smoked paprika and generous nooch. Avocado on the side.",
+      kcal:720, prot:54, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","avocado ½"] },
+    { type:"L", name:"Butter Bean & Roasted Carrot Wraps",
+      desc:"Thursday's bean mix in fresh wraps. Add extra spinach or cucumber for freshness. The bean-tofu smash keeps very well in the fridge overnight.",
+      kcal:830, prot:43, batch:"Bean wraps (Thu+Fri)", day2:true,
+      keys:["butter bean mix (batch)","wraps x2","spinach","cucumber"] },
+    { type:"D", name:"Black Bean & Sweet Potato Chilli with Brown Rice",
+      desc:"Smoky black bean chilli with diced sweet potato (different from Week 1's kidney bean + courgette version). Cumin, smoked paprika, chipotle, chopped tomatoes. 150g dry brown rice. Large pot — Fri AND Sat dinner. Sweet potato adds calcium alongside the beans.",
+      kcal:960, prot:44, batch:"Black bean chilli (Fri+Sat)", day2:false,
+      keys:["black beans 200g","sweet potato 250g","brown rice 150g dry","chopped tomatoes","cumin","smoked paprika","chipotle"] }
+  ]},
+  { day:"Saturday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Last of Thursday's tofu batch. Weekend version with sautéed mushrooms and kale. Sesame seeds on top.",
+      kcal:740, prot:55, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","mushrooms","kale","sesame seeds 1 tbsp"] },
+    { type:"L", name:"Quinoa Tabbouleh Bowls with Chickpeas",
+      desc:"150g dry quinoa, chopped parsley, cherry tomatoes, cucumber, spring onion, olive oil, lemon. 150g spiced chickpeas on top, sunflower seeds 30g, generous tahini drizzle. Tahini is one of the best calcium sources here — don't skimp. Make double — Sat AND Sun lunch.",
+      kcal:960, prot:44, batch:"Quinoa tabbouleh (Sat+Sun)", day2:false,
+      keys:["quinoa 150g dry","chickpeas 150g","sunflower seeds 30g","tahini 3 tbsp","parsley","tomatoes"] },
+    { type:"D", name:"Black Bean & Sweet Potato Chilli with Brown Rice",
+      desc:"Friday's chilli reheated — sweet potato softens further overnight which improves the texture. Serve with remaining rice and fresh lime.",
+      kcal:960, prot:44, batch:"Black bean chilli (Fri+Sat)", day2:true,
+      keys:["chilli (batch)","brown rice (batch)","lime","coriander"] }
+  ]},
+  { day:"Sunday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Bake bread loaves. Fresh tofu batch for Week 3. Serve with fresh fruit.",
+      kcal:720, prot:54, batch:"Tofu batch (new week)", day2:false,
+      keys:["firm tofu 300g","nooch 20g","seeded bread (fresh bake)","fruit"] },
+    { type:"L", name:"Quinoa Tabbouleh Bowls with Chickpeas",
+      desc:"Saturday's tabbouleh bowl — squeeze fresh lemon over to revive. Top with remaining chickpeas and seeds.",
+      kcal:960, prot:44, batch:"Quinoa tabbouleh (Sat+Sun)", day2:true,
+      keys:["quinoa tabbouleh (batch)","chickpeas (batch)","lemon","tahini"] },
+    { type:"D", name:"Chickpea & Red Lentil Curry with Brown Rice",
+      desc:"Double batch curry to carry into Week 3. 200g chickpeas + 100g dry red lentils, tomato-coconut base, garam masala, spinach, brown rice 150g dry.",
+      kcal:1080, prot:54, batch:"Curry (Sun + Week 3 start)", day2:false,
+      keys:["chickpeas 200g","red lentils 100g dry","brown rice 150g dry","spinach","coconut milk","garam masala"] }
+  ]}
+ ],
+ // ─── WEEK 3 ───────────────────────────────────────────
+ [
+  { day:"Monday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Fresh 3-block tofu batch. Spinach, nooch, turmeric, black salt.",
+      kcal:720, prot:54, batch:"Tofu batch (×3 days)", day2:false,
+      keys:["firm tofu 300g","nooch 20g","seeded bread 100g","spinach"] },
+    { type:"L", name:"Leftover Curry with Brown Rice",
+      desc:"Sunday's chickpea & lentil curry reheated. Zero effort Monday lunch — batch system working perfectly.",
+      kcal:1080, prot:54, batch:"Curry (from Week 2 Sun)", day2:true,
+      keys:["curry (batch)","brown rice (batch)","spinach"] },
+    { type:"D", name:"Tofu & Vegetable Thai-Style Curry with Brown Rice",
+      desc:"Firm tofu (200g) and broccoli, bok choy, and red pepper in a coconut milk curry sauce: curry powder, ginger, garlic, soy sauce, lime. 150g dry brown rice. Bok choy is one of the best plant calcium sources. Large batch — Mon AND Tue dinner.",
+      kcal:920, prot:50, batch:"Tofu curry (Mon+Tue)", day2:false,
+      keys:["firm tofu 200g","bok choy 150g","broccoli","coconut milk","curry powder","brown rice 150g dry","lime","soy sauce"] }
+  ]},
+  { day:"Tuesday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Reheat Monday's tofu batch. Cherry tomatoes and chives. Sesame seeds on top.",
+      kcal:740, prot:55, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","cherry tomatoes","sesame seeds 1 tbsp"] },
+    { type:"L", name:"Lentil & Carrot Soup with Toasted Pitta",
+      desc:"Large pot: 150g dry green lentils per person, carrots, onion, garlic, herbes de Provence, vegetable stock. Completely different character to any Week 1 soup. Batch covers Tue AND Wed lunch.",
+      kcal:840, prot:50, batch:"Lentil soup (Tue+Wed)", day2:false,
+      keys:["green lentils 150g dry","carrots","onion","herbes de Provence","stock","pitta x1"] },
+    { type:"D", name:"Tofu & Vegetable Thai-Style Curry with Brown Rice",
+      desc:"Monday's curry reheated — the tofu soaks up the sauce overnight making it even better. Serve with remaining rice and fresh lime.",
+      kcal:920, prot:50, batch:"Tofu curry (Mon+Tue)", day2:true,
+      keys:["tofu curry (batch)","brown rice (batch)","lime","fresh coriander"] }
+  ]},
+  { day:"Wednesday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Last of Monday's tofu batch. Wilted kale and roasted cherry tomatoes.",
+      kcal:720, prot:54, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","kale"] },
+    { type:"L", name:"Lentil & Carrot Soup with Toasted Pitta",
+      desc:"Tuesday's green lentil soup reheated. Genuinely gets better on day two. Toasted pitta and a drizzle of olive oil.",
+      kcal:840, prot:50, batch:"Lentil soup (Tue+Wed)", day2:true,
+      keys:["lentil soup (batch)","pitta x1","olive oil"] },
+    { type:"D", name:"Baked Falafel Plates with Quinoa Tabbouleh",
+      desc:"Bake 40 falafel (350g chickpeas). 120g dry quinoa tabbouleh. Blended hummus. Flatbreads. Double batch falafel — Wed dinner AND Thu dinner. Extra falafel goes into Thu lunch wraps.",
+      kcal:1060, prot:51, batch:"Falafel (Wed+Thu)", day2:false,
+      keys:["chickpeas 350g total","quinoa 120g dry","tahini 3 tbsp","parsley","flatbreads"] }
+  ]},
+  { day:"Thursday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Fresh tofu batch mid-week. Diced peppers and spring onions.",
+      kcal:720, prot:54, batch:"Tofu batch (new)", day2:false,
+      keys:["firm tofu 300g","nooch 20g","seeded bread 100g","red pepper"] },
+    { type:"L", name:"Black Bean Burritos",
+      desc:"Batch smoky black beans (Mon's chilli black beans repurposed, or fresh batch): cumin, chilli, garlic, tomato puree, nooch. Brown rice 120g dry. Shredded carrot. Peanut-lime crema in large wraps. Batch covers Thu AND Fri lunch.",
+      kcal:1080, prot:45, batch:"Bean burritos (Thu+Fri)", day2:false,
+      keys:["black beans 200g","brown rice 120g dry","peanut butter 2 tbsp","nooch 1 tbsp","wraps x2","carrot"] },
+    { type:"D", name:"Baked Falafel Plates with Quinoa Tabbouleh",
+      desc:"Reheat Wednesday's falafel (oven 5 min at 180°C). Remaining tabbouleh, hummus, flatbreads. Squeeze fresh lemon over tabbouleh.",
+      kcal:1060, prot:51, batch:"Falafel (Wed+Thu)", day2:true,
+      keys:["falafel (batch)","quinoa tabbouleh (batch)","hummus (batch)","flatbreads","lemon"] }
+  ]},
+  { day:"Friday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Reheat Thursday's tofu batch. Generous nooch, smoked paprika. Hot sauce.",
+      kcal:720, prot:54, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","smoked paprika"] },
+    { type:"L", name:"Black Bean Burritos",
+      desc:"Thursday's bean and rice mix in fresh wraps. Add avocado or extra fresh veg for variety second time around.",
+      kcal:1080, prot:45, batch:"Bean burritos (Thu+Fri)", day2:true,
+      keys:["black bean mix (batch)","rice (batch)","wraps x2","avocado"] },
+    { type:"D", name:"Tempeh Stir-Fry with Soba & Bok Choy",
+      desc:"200g tempeh, broccoli, bok choy, snap peas, red pepper, tamari-ginger-sesame sauce, 100g dry soba, 100g edamame. 1 tbsp sesame seeds over the top. Large wok — Fri AND Sat dinner.",
+      kcal:880, prot:67, batch:"Tempeh stir-fry (Fri+Sat)", day2:false,
+      keys:["tempeh 200g","soba 100g dry","edamame 100g","bok choy 150g","broccoli","sesame seeds 1 tbsp","soy sauce","sesame oil"] }
+  ]},
+  { day:"Saturday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Last of Thursday's tofu batch. Weekend scramble with sautéed mushrooms and kale. Sesame seeds on top.",
+      kcal:740, prot:55, batch:"Tofu batch (×3 days)", day2:true,
+      keys:["firm tofu (batch)","nooch","seeded bread","mushrooms","kale","sesame seeds 1 tbsp"] },
+    { type:"L", name:"Sesame Noodle Salad with Edamame & Tofu",
+      desc:"Cold soba in sesame-soy-rice vinegar dressing. 150g edamame and 100g firm tofu. Shredded carrot, broccoli, 2 tbsp tahini drizzled through the dressing for extra calcium, cashews 30g. Big bowl — Sat AND Sun lunch.",
+      kcal:890, prot:47, batch:"Sesame noodles (Sat+Sun)", day2:false,
+      keys:["soba 100g dry","firm tofu 100g","edamame 150g","sesame oil","tahini 2 tbsp","soy sauce","carrot","cashews 30g"] },
+    { type:"D", name:"Tempeh Stir-Fry with Soba & Bok Choy",
+      desc:"Reheat Friday's stir-fry in a hot wok for 3 minutes. Splash of soy and fresh spring onion to revive. Extra sesame seeds on top. Boil fresh soba if noodles have clumped.",
+      kcal:880, prot:67, batch:"Tempeh stir-fry (Fri+Sat)", day2:true,
+      keys:["tempeh (batch)","soba (batch or fresh)","bok choy (batch)","edamame (batch)","sesame seeds","spring onion"] }
+  ]},
+  { day:"Sunday", meals:[
+    { type:"B", name:"Scrambled Tofu on Protein Bread",
+      desc:"Bake bread loaves for the week ahead. Fresh tofu batch. Serve with fresh fruit.",
+      kcal:720, prot:54, batch:"Tofu batch (new week)", day2:false,
+      keys:["firm tofu 300g","nooch 20g","seeded bread (fresh bake)","fruit"] },
+    { type:"L", name:"Sesame Noodle Salad with Edamame & Tofu",
+      desc:"Saturday's noodle salad — add a splash of rice vinegar and a pinch of sesame seeds to freshen it up. No cooking required on prep day.",
+      kcal:870, prot:45, batch:"Sesame noodles (Sat+Sun)", day2:true,
+      keys:["sesame noodles (batch)","rice vinegar","sesame seeds","spring onion"] },
+    { type:"D", name:"Chickpea & Red Lentil Curry with Brown Rice",
+      desc:"Double batch to carry into the next rotation. 200g chickpeas + 100g dry red lentils dissolved into sauce, tomato-coconut base, garam masala, spinach, brown rice.",
+      kcal:1080, prot:54, batch:"Curry (Sun + next rotation)", day2:false,
+      keys:["chickpeas 200g","red lentils 100g dry","brown rice 150g dry","spinach","coconut milk","garam masala"] }
+  ]}
+ ]
+];
+
+// ─── RENDER MEALS ─────────────────────────────────────────
+function protClass(p){return p>=50?'ng':p>=40?'na':'';}
+function totalOk(t){return t>=150?'dg':t>=130?'da':'';}
+function kcalOk(k){return Math.abs(k-2000)<=150?'dg':'da';}
+
+weeks.forEach((week,wi)=>{
+  const panel = document.getElementById('mp'+(wi+1));
+  week.forEach(dayObj=>{
+    const dayProt = dayObj.meals.reduce((a,m)=>a+m.prot,0);
+    const dayKcal = dayObj.meals.reduce((a,m)=>a+m.kcal,0);
+    const allOk   = dayObj.meals.every(m=>m.prot>=40);
+
+    const block = document.createElement('div');
+    block.className='day-block';
+
+    const spine = document.createElement('div');
+    spine.className='day-spine';
+    spine.innerHTML=`
+      <span class="spine-day">${dayObj.day}</span>
+      <span class="spine-badge badge-ok">${allOk?'✓':'!'}</span>
+      <span class="spine-tot"><span class="${totalOk(dayProt)}">${dayProt}g</span><br>prot</span>`;
+
+    const mc = document.createElement('div');
+    mc.className='meals-col';
+
+    dayObj.meals.forEach(m=>{
+      const tk = m.type==='B'?'b':m.type==='L'?'l':'d';
+      const label = m.type==='B'?'Breakfast':m.type==='L'?'Lunch':'Dinner';
+      const row = document.createElement('div');
+      row.className='meal-row';
+      row.innerHTML=`
+        <div class="meal-label">
+          <span class="pill pill-${tk}">${label}</span>
+          <div class="macro-stack">
+            <span class="mn ${protClass(m.prot)}">${m.prot}g</span>
+            <span class="mu">protein</span>
+            <div class="mdiv"></div>
+            <span class="mn" style="font-size:11px;color:var(--muted)">${m.kcal}</span>
+            <span class="mu">kcal</span>
+          </div>
+        </div>
+        <div class="meal-body">
+          <div class="meal-name">${m.name}</div>
+          <div class="meal-desc">${m.desc}</div>
+          <span class="batch-badge">🍳 ${m.batch}</span>${m.day2?'<span class="boost-badge">♻️ day 2 reheat</span>':''}
+          <div class="keys">${m.keys.map(k=>`<span class="ki">${k}</span>`).join('')}</div>
+        </div>`;
+      mc.appendChild(row);
+    });
+
+    const footer = document.createElement('div');
+    footer.className='day-footer';
+    footer.innerHTML=`
+      <span class="dti"><span class="mu">Daily total:</span><span class="dtn ${kcalOk(dayKcal)}">${dayKcal} kcal</span></span>
+      <span class="dti"><span class="dtn ${totalOk(dayProt)}">${dayProt}g</span><span class="mu">protein ${dayProt>=150?'✓':'— target 150g'}</span></span>`;
+    mc.appendChild(footer);
+
+    block.appendChild(spine);
+    block.appendChild(mc);
+    panel.appendChild(block);
+  });
+
+  // Batch cook summary
+  const batchSummaries = [
+    [
+      {t:"🍞 Protein Bread",d:"Bake 2 loaves Sunday. Lasts all week. Freeze half.",days:"All week"},
+      {t:"🥚 Scrambled Tofu",d:"3 blocks per batch. Make Sun, reheat Mon–Wed. Fresh batch Thu. Add sesame seeds daily for calcium.",days:"Every day"},
+      {t:"🍜 Tofu & Kale Noodle Broth",d:"Marmite-soy stock, 150g firm tofu, edamame, rice noodles, kale, cashews. Large pot Sunday. Serves Mon + Tue lunch.",days:"Mon + Tue lunch"},
+      {t:"🍔 Lentil Burger Patties",d:"Make 12+ patties Monday. Serves Mon + Tue dinner, and Wed lunch crumble pitta.",days:"Mon + Tue D + Wed L"},
+      {t:"🧆 Falafel (×40 balls)",d:"Bake Wednesday. Serves Wed dinner, Thu dinner AND Thu lunch wraps — different format each time.",days:"Wed D + Thu D + Thu L"},
+      {t:"🥗 Quinoa Tabbouleh",d:"Cook 120g dry quinoa Wed. Serves Wed + Thu dinner tabbouleh.",days:"Wed + Thu dinner"},
+      {t:"🫙 Chickpea Hummus",d:"Blend 2 tins chickpeas + tahini + garlic. Keeps 5 days.",days:"Wed–Thu meals"},
+      {t:"🌶️ Chilli",d:"Big pot Thursday. Serves Fri + Sat lunch quinoa bowls.",days:"Fri + Sat lunch"},
+      {t:"🥦 Tempeh + Bok Choy Stir-Fry",d:"Large wok Friday with bok choy (105mg calcium/100g) + sesame seeds. Serves Fri + Sat dinner. Leftovers Sun lunch.",days:"Fri + Sat dinner"},
+      {t:"🍛 Chickpea Curry",d:"Double batch Sunday. Carries into Week 2 Mon lunch.",days:"Sun dinner + Wk2 start"},
+      {t:"🌿 Calcium daily",d:"Sesame seeds on every breakfast. Tahini drizzle on burgers + wedges + wraps. Kale instead of spinach wherever possible. Bok choy in stir-fry.",days:"Every day"},
+    ],
+    [
+      {t:"🍞 Protein Bread",d:"Bake Sunday. Lasts all week.",days:"All week"},
+      {t:"🥚 Scrambled Tofu",d:"3 blocks per batch. Make Sun (Mon–Wed), fresh Thu (Thu–Sat). Sesame seeds every morning.",days:"Every day"},
+      {t:"🍚 Brown Rice (day-old)",d:"Cook 600g dry rice Sunday. Day-old is essential for fried rice texture.",days:"Mon + Tue dinner"},
+      {t:"🍳 Fried Rice",d:"Large wok Monday with day-old rice, tofu, edamame. Serves Mon + Tue dinner.",days:"Mon + Tue dinner"},
+      {t:"🥜 Peanut Noodles + Tofu",d:"Batch peanut sauce + noodles + tofu Tuesday. Serves Tue + Wed lunch.",days:"Tue + Wed lunch"},
+      {t:"🧀 Mac & Cheese Sauce",d:"Blend cashew-squash sauce Wednesday (double). Serves Wed + Thu dinner.",days:"Wed + Thu dinner"},
+      {t:"🫘 Butter Bean + Tofu Wraps",d:"Smash beans + tofu + roasted cumin carrots Thursday. Serves Thu + Fri lunch.",days:"Thu + Fri lunch"},
+      {t:"🌶️ Black Bean & Sweet Potato Chilli",d:"Big pot Friday — different from Week 1's chilli. Serves Fri + Sat dinner.",days:"Fri + Sat dinner"},
+      {t:"🥗 Quinoa Tabbouleh + Chickpeas",d:"Cook + dress with generous tahini Saturday. Serves Sat + Sun lunch.",days:"Sat + Sun lunch"},
+      {t:"🍛 Chickpea Curry",d:"Double batch Sunday. Carries into Week 3 Mon lunch.",days:"Sun dinner + Wk3 start"},
+      {t:"🌿 Calcium daily",d:"Sesame seeds on every breakfast. Extra tahini in tabbouleh bowls. Almonds in peanut noodles. Fortified oat milk in sauces.",days:"Every day"},
+    ],
+    [
+      {t:"🍞 Protein Bread",d:"Bake Sunday. Lasts all week.",days:"All week"},
+      {t:"🥚 Scrambled Tofu",d:"3 blocks per batch. Make Sun (Mon–Wed), fresh Thu (Thu–Sat). Sesame seeds every morning.",days:"Every day"},
+      {t:"🥥 Tofu & Bok Choy Thai Curry",d:"Firm tofu + bok choy + broccoli in coconut curry. Large batch Monday. Serves Mon + Tue dinner.",days:"Mon + Tue dinner"},
+      {t:"🍲 Green Lentil Soup",d:"Large pot Tuesday (herbes de Provence). Serves Tue + Wed lunch.",days:"Tue + Wed lunch"},
+      {t:"🧆 Falafel (×40 balls)",d:"Bake Wednesday. Serves Wed + Thu dinner.",days:"Wed + Thu dinner"},
+      {t:"🌯 Black Bean Burritos",d:"Batch bean + rice mix Thursday. Serves Thu + Fri lunch.",days:"Thu + Fri lunch"},
+      {t:"🥦 Tempeh + Bok Choy Stir-Fry",d:"Large wok Friday with bok choy + sesame seeds. Serves Fri + Sat dinner.",days:"Fri + Sat dinner"},
+      {t:"🥗 Sesame Noodle Salad",d:"Big bowl Saturday with tahini in dressing for extra calcium. Serves Sat + Sun lunch.",days:"Sat + Sun lunch"},
+      {t:"🍛 Chickpea Curry",d:"Double batch Sunday. Carries into next rotation Mon lunch.",days:"Sun dinner + next start"},
+      {t:"🌿 Calcium daily",d:"Sesame seeds on every breakfast. Bok choy in two dinners. Tahini in noodle dressing. Kale in scrambles.",days:"Every day"},
+    ]
+  ];
+
+  const bp = document.createElement('div');
+  bp.className='batch-panel';
+  bp.innerHTML=`
+    <div class="batch-panel-head">
+      <span class="bph-title">Week ${wi+1} — Batch Cook Overview</span>
+      <span class="bph-sub">Every recipe covers 2 days</span>
+    </div>
+    <div class="batch-grid">
+      ${batchSummaries[wi].map(b=>`
+        <div class="batch-item">
+          <div class="bi-t">${b.t}</div>
+          <div class="bi-d">${b.d}</div>
+          <div class="bi-days">${b.days}</div>
+        </div>`).join('')}
+    </div>`;
+  panel.appendChild(bp);
+});
+
+// ─── SNACK DATA ───────────────────────────────────────────
+const snacks = [
+  // Week 1
+  [
+    { num:"01", cat:"No-Bake · Keeps 7 days", name:"Peanut Butter Oat Energy Balls",
+      tag:"Rolled oats and peanut butter bound with oat milk and cinnamon. Portable, satisfying, and kids eat them without complaint.",
+      prot:"16g", kcal:"340", total:"20 balls", per:"8g / ball",
+      ings:[["Rolled oats","300g"],["Peanut butter (smooth)","200g"],["Nutritional yeast","4 tbsp (20g)"],["Oat milk (to bind)","3–4 tbsp"],["Ground cinnamon","1 tsp"],["Salt","pinch"],["Pumpkin seeds (to roll)","40g"]],
+      steps:["Combine oats, peanut butter, nooch, cinnamon, and salt in a large bowl. Mix well.","Add oat milk one tablespoon at a time until the mixture holds when pressed — firm, not sticky.","Roll into 20 golf-ball-sized balls. Roll in pumpkin seeds.","Refrigerate 30 minutes on a lined tray. Transfer to airtight container."],
+      batch:"Make Sunday evening. Fridge in sealed container all week. Freeze half in batches of 10.",
+      serve:"2 balls per adult, 1–2 for children. Good post-school or mid-afternoon." },
+    { num:"02", cat:"Oven-Roasted · Keeps 5 days", name:"Crispy Spiced Roasted Chickpeas",
+      tag:"Two tins of chickpeas roasted until genuinely crunchy. The snack equivalent of crisps — but with real protein.",
+      prot:"10g", kcal:"220", total:"~8 portions", per:"80g serving",
+      ings:[["Tinned chickpeas, drained","2 × 400g tins"],["Olive oil","3 tbsp"],["Ground cumin","2 tsp"],["Ground coriander","1 tsp"],["Garlic powder","1 tsp"],["Chilli powder","½ tsp"],["Salt","1 tsp"]],
+      steps:["Preheat oven to 200°C. Drain chickpeas and dry very well with a tea towel — this is the key step for crunch.","Spread on a large tray in a single layer (no parchment — direct tray contact aids crispiness). Roast 20 minutes.","Toss with olive oil and spices. Return to oven 15–20 minutes until golden and crunchy. Shake tray halfway.","Cool completely on the tray before storing. They crisp up further as they cool."],
+      batch:"Make Sunday. Store in open-top jar at room temperature — NOT airtight or they go soft. Best within 4–5 days.",
+      serve:"80g per person. Also scatter over soups and salads for extra crunch." },
+    { num:"03", cat:"Baked · Keeps 6 days", name:"Peanut Butter Oat Cookies",
+      tag:"Thick, chewy cookies from oats, peanut butter, and oat milk. No flour, no refined sugar. Kid-friendly and completely different format from the balls.",
+      prot:"9g", kcal:"210", total:"16 cookies", per:"20 min bake",
+      ings:[["Rolled oats","250g"],["Peanut butter (smooth)","200g"],["Nutritional yeast","3 tbsp (15g)"],["Oat milk","60ml"],["Ground cinnamon","1 tsp"],["Salt","½ tsp"],["Pumpkin seeds (on top)","30g"]],
+      steps:["Preheat oven to 175°C. Line two trays with parchment.","Mix peanut butter, oat milk, cinnamon, and salt. Stir in oats and nooch until a thick dough forms.","Roll into 16 balls. Place on trays well-spaced. Flatten each to ~1cm with the back of a spoon. Press pumpkin seeds into the top.","Bake 18–20 minutes until edges are set and lightly golden. They will be soft — they firm up on cooling. Do not overbake. Cool on tray 15 minutes before moving."],
+      batch:"Bake Sunday. Airtight tin at room temperature — keeps 6 days. Freeze in a single layer then stack. Reheat from frozen at 160°C for 5 minutes.",
+      serve:"1 cookie per adult, half for younger children. The nooch gives a subtle savoury note — good any time of day." }
+  ],
+  // Week 2
+  [
+    { num:"01", cat:"Baked · Keeps 6 days", name:"Almond, Seed & Oat Protein Bars",
+      tag:"Chunky tray-baked bars from oats, almonds, pumpkin seeds, sunflower seeds, and peanut butter. No refined sugar.",
+      prot:"12g", kcal:"320", total:"12 bars", per:"30 min bake",
+      ings:[["Rolled oats","300g"],["Almonds, roughly chopped","120g"],["Pumpkin seeds","60g"],["Sunflower seeds","60g"],["Peanut butter (smooth)","150g"],["Oat milk","80ml"],["Ground cinnamon","1½ tsp"],["Salt","½ tsp"]],
+      steps:["Preheat oven to 180°C. Line a 20×30cm tin with parchment.","Warm peanut butter and oat milk in a small pan over low heat until smooth and pourable.","Combine all dry ingredients in a large bowl. Pour over peanut butter mix and stir until evenly coated.","Press firmly into the tin — really compress it. Bake 25–30 minutes until golden on top.","Cool completely in the tin (at least 1 hour) before slicing into 12 bars. They firm up considerably on cooling."],
+      batch:"Bake Sunday morning. Stack between parchment in an airtight tin — keeps 6 days at room temperature. Freeze individually wrapped.",
+      serve:"1 bar per adult, half for younger children. Great packed lunch addition or mid-morning snack." },
+    { num:"02", cat:"Blended · Keeps 5 days", name:"Spiced Red Lentil Dip",
+      tag:"A tahini-lentil spread closer to a protein-dense Middle Eastern dip than a soup. Earthier and creamier than chickpea hummus.",
+      prot:"14g", kcal:"280", total:"~8 portions", per:"20 min cook",
+      ings:[["Red lentils, dry","300g"],["Garlic cloves","4 cloves"],["Ground cumin","2 tsp"],["Ground coriander","1 tsp"],["Tahini","4 tbsp"],["Olive oil","3 tbsp"],["Lemon juice","2 lemons"],["Salt","1½ tsp"],["Water to thin","as needed"]],
+      steps:["Rinse lentils. Cook with garlic, cumin, and coriander in 700ml water. Bring to boil, reduce heat, simmer 15–18 minutes until very soft and water absorbed.","Remove from heat and cool slightly. Transfer to food processor.","Add tahini, olive oil, lemon juice, and salt. Blend smooth, adding water tablespoon by tablespoon to thick scoopable consistency.","Taste and adjust — more lemon, salt, or cumin to preference. Transfer to container, drizzle olive oil on top."],
+      batch:"Make Sunday. Keeps 5 days in fridge in sealed container. Flavour deepens overnight.",
+      serve:"With pitta, protein bread, or raw carrots. ~6 tbsp dip + pitta = 1 portion. Also works as a spread." },
+    { num:"03", cat:"Stovetop · Keeps 2 weeks", name:"Spiced Roasted Almonds & Seeds",
+      tag:"Dry-toasted almonds, pumpkin seeds, and sunflower seeds glazed in soy sauce, cumin, and chilli. The longest shelf-life snack in the rotation.",
+      prot:"11g", kcal:"290", total:"~12 portions", per:"10 min prep",
+      ings:[["Almonds, raw","250g"],["Pumpkin seeds","175g"],["Sunflower seeds","175g"],["Soy sauce","2 tbsp"],["Ground cumin","1½ tsp"],["Chilli powder","½ tsp"],["Garlic powder","½ tsp"],["Sesame oil","1 tsp"]],
+      steps:["Heat a large dry frying pan over medium heat. Add almonds and seeds. Toast 4–5 minutes, stirring constantly, until fragrant and beginning to colour.","Reduce heat to low. Add soy sauce, spices, and sesame oil. Stir rapidly — soy sizzles and evaporates quickly. About 60 seconds.","Tip immediately onto a parchment-lined tray. Spread out. Leave 20 minutes without touching — they look wet but dry as they cool.","Once completely cool, break apart any clumps and store in a jar."],
+      batch:"Make Sunday in 15 minutes. Sealed jar at room temperature up to 2 weeks. Also great scattered over soups and salads.",
+      serve:"50g per person — roughly a small handful. Good on-the-go or as a soup/salad topper." }
+  ],
+  // Week 3
+  [
+    { num:"01", cat:"No-Bake · Keeps 7 days", name:"Cashew, Oat & Peanut Bliss Balls",
+      tag:"Cashews blended into the mix give these a richer, creamier flavour than Week 1's balls. The nooch adds subtle savoury depth — same format, completely different character.",
+      prot:"11g", kcal:"360", total:"20 balls", per:"5½g / ball",
+      ings:[["Rolled oats","200g"],["Cashews, raw","120g"],["Peanut butter (smooth)","160g"],["Nutritional yeast","3 tbsp (15g)"],["Ground cinnamon","1 tsp"],["Oat milk (to bind)","2–3 tbsp"],["Salt","pinch"],["Sunflower seeds (to roll)","40g"]],
+      steps:["Blitz cashews in a food processor until coarse flour — about 30 seconds. Don't over-process or they'll become butter.","Add oats, peanut butter, nooch, cinnamon, and salt. Pulse until combined into a cohesive dough.","Add oat milk one tablespoon at a time, pulsing between each, until the mixture holds when pressed.","Roll into 20 balls. Roll each in sunflower seeds. Refrigerate 30 minutes on a lined tray, then transfer to a container."],
+      batch:"Make Sunday. Keeps 7 days refrigerated. The cashew base makes these richer than Week 1 — freeze half if preferred.",
+      serve:"2 balls per adult. Distinct enough from Week 1 that the rotation doesn't feel repetitive." },
+    { num:"02", cat:"Blended · Keeps 5 days", name:"Smoky Black Bean Dip",
+      tag:"Black beans blended with garlic, cumin, chilli, soy, and lime. Darker, earthier, and more intensely flavoured than the red lentil dip from Week 2. No cooking required.",
+      prot:"13g", kcal:"250", total:"~8 portions", per:"10 min prep",
+      ings:[["Black beans, tinned, drained","2 × 400g tins"],["Garlic cloves","3 cloves"],["Ground cumin","2 tsp"],["Chilli powder","1 tsp"],["Olive oil","4 tbsp"],["Lime juice (or rice vinegar)","2 limes"],["Soy sauce","1 tbsp"],["Salt","1 tsp"],["Water to thin","3–4 tbsp"]],
+      steps:["Drain and rinse beans well. No cooking needed — this is a raw blend.","Add beans, garlic, cumin, chilli, olive oil, lime juice, soy sauce, and salt to a food processor or blender.","Blend smooth, adding water a tablespoon at a time to thick spreadable consistency.","Taste and adjust — more lime, chilli, or soy. Transfer to sealed container and refrigerate."],
+      batch:"Quickest snack prep of the three weeks — under 10 minutes. Keeps 5 days. Also doubles as a burrito spread.",
+      serve:"With warm pitta, toasted protein bread, or raw carrot sticks. Pairs well with the Marmite crackers below." },
+    { num:"03", cat:"Baked · Keeps 5 days", name:"Marmite & Oat Savoury Crackers",
+      tag:"Thin, crisp oat crackers with a deep savoury Marmite hit. No flour — just blitzed oats, olive oil, and Marmite. The most distinct snack in the entire three-week rotation.",
+      prot:"7g", kcal:"180", total:"~32 crackers", per:"25 min bake",
+      ings:[["Rolled oats, blitzed to coarse flour","300g"],["Olive oil","4 tbsp"],["Marmite","2 tsp"],["Hot water","80–100ml"],["Nutritional yeast","2 tbsp"],["Garlic powder","½ tsp"],["Salt","½ tsp"],["Sesame or pumpkin seeds (on top)","30g"]],
+      steps:["Preheat oven to 180°C. Blitz oats in food processor to coarse flour — about 20 seconds, keeping some texture. Tip into bowl.","Dissolve Marmite in hot water. Add to oat flour with olive oil, nooch, garlic powder, and salt. Mix to a firm dough.","Divide dough in half. Roll each half between two parchment sheets to ~3mm thickness. Slide onto trays on the parchment. Score into rectangles. Scatter seeds on top and press lightly.","Bake 20–25 minutes until deep golden and crisp. Cool fully on tray before breaking along score lines."],
+      batch:"Bake Sunday. Airtight tin at room temperature — keeps 5 days. Rolling thin and cooling completely before storing is the key to crispness.",
+      serve:"4 crackers per person. Pair with the black bean dip for ~20g protein per snack combined." }
+  ]
+];
+
+snacks.forEach((week, wi)=>{
+  const panel = document.getElementById('sp'+(wi+1));
+  const trio = document.createElement('div');
+  trio.className='snack-trio';
+  week.forEach(s=>{
+    const card = document.createElement('div');
+    card.className='sc';
+    card.innerHTML=`
+      <div class="sc-head">
+        <span class="sc-num">${s.num}</span>
+        <div class="sc-cat"><span class="cat-dot"></span>${s.cat}</div>
+        <div class="sc-name">${s.name}</div>
+        <div class="sc-tag">${s.tag}</div>
+      </div>
+      <div class="snut-row">
+        <div class="snut"><span class="snut-val">${s.prot}</span><span class="snut-lbl">protein</span></div>
+        <div class="snut"><span class="snut-val">${s.kcal}</span><span class="snut-lbl">kcal</span></div>
+        <div class="snut"><span class="snut-val">${s.total}</span><span class="snut-lbl">batch</span></div>
+        <div class="snut"><span class="snut-val">${s.per}</span><span class="snut-lbl">per serving</span></div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-sec">Ingredients</div>
+        <ul class="ing-list">${s.ings.map(i=>`<li><span>${i[0]}</span><span class="iq">${i[1]}</span></li>`).join('')}</ul>
+        <div class="sc-sec">Method</div>
+        <ol class="step-list">${s.steps.map(st=>`<li>${st}</li>`).join('')}</ol>
+      </div>
+      <div class="sc-batch"><div class="sc-batch-t">🗓 Batch note</div><div class="sc-batch-d">${s.batch}</div></div>
+      <div class="sc-serve"><strong>Serve:</strong> ${s.serve}</div>`;
+    trio.appendChild(card);
+  });
+  panel.appendChild(trio);
+});
+// ── SHOPPING LISTS ────────────────────────────────────────
+function showSL(n, btn) {
+  document.querySelectorAll('.sl-panel').forEach((p,i)=>p.classList.toggle('active',i===n-1));
+  document.querySelectorAll('.sl-tab').forEach((b,i)=>b.classList.toggle('active',i===n-1));
+}
+
+const shoppingLists = [
+  // ── WEEK 1 ──────────────────────────────────────────────
+  {
+    note: "Week 1 has the most to buy — sesame seeds, garam masala, and chipotle are worth adding to your permanent staples after this.",
+    sections: [
+      { icon:"🥬", title:"Fresh Vegetables & Herbs", items:[
+        { name:"Kale", qty:"2 large bags (500g+)", use:"Breakfast all week + noodle broth" },
+        { name:"Spinach", qty:"1 large bag (200g)", use:"Falafel wraps, curry" },
+        { name:"Spring onions", qty:"2 bunches", use:"Chilli bowl, garnishes" },
+        { name:"Fresh coriander", qty:"2 bunches", use:"Chilli bowl garnish" },
+        { name:"Fresh parsley", qty:"2 large bunches", use:"Falafel + tabbouleh (essential)" },
+        { name:"Cucumber", qty:"2", use:"Falafel wraps, tabbouleh" },
+        { name:"Cherry tomatoes", qty:"2 punnets (400g)", use:"Tabbouleh, breakfast scramble" },
+        { name:"Courgette", qty:"2 medium", use:"Chilli" },
+        { name:"Red pepper", qty:"3", use:"Stir-fry, scramble" },
+        { name:"Snap peas", qty:"200g", use:"Tempeh stir-fry" },
+        { name:"Bok choy", qty:"300g (2 heads)", use:"Tempeh stir-fry (calcium!)" },
+        { name:"Avocado", qty:"2, mixed ripeness", use:"Chilli quinoa bowls" },
+        { name:"Limes", qty:"4", use:"Chilli bowl, dressings" },
+        { name:"Lemons", qty:"4", use:"Tabbouleh, hummus, dressings" },
+        { name:"Cabbage", qty:"½ small head", use:"Lentil burger crumble pitta" },
+      ]},
+      { icon:"🥶", title:"Frozen & Chilled", items:[
+        { name:"Frozen edamame", qty:"1kg bag", use:"Broth, wraps, stir-fry (used heavily)" },
+        { name:"Sweetcorn", qty:"1 tin or 200g frozen", use:"Chilli" },
+        { name:"Tempeh", qty:"2 × 200g packs", use:"Stir-fry Fri+Sat + Sun leftovers" },
+      ]},
+      { icon:"🥫", title:"Tins & Jars", items:[
+        { name:"Kidney beans", qty:"2 × 400g tins", use:"Chilli (Week 1 has kidney beans, black beans, chickpeas)" },
+        { name:"Chipotle paste", qty:"1 small jar", use:"Chilli + cashew mayo — worth adding to staples" },
+      ]},
+      { icon:"🌾", title:"Dry & Ambient", items:[
+        { name:"Quinoa", qty:"500g", use:"Tabbouleh + chilli bowls" },
+        { name:"Soba noodles", qty:"300g", use:"Tempeh stir-fry Fri+Sat + Sun leftovers" },
+        { name:"Brown rice", qty:"1kg", use:"Sunday curry — your 'rice' staple may be white, buy brown specifically" },
+        { name:"Wholemeal burger buns", qty:"8", use:"Lentil burgers Mon+Tue" },
+        { name:"Wholemeal wraps / tortillas", qty:"8", use:"Thu falafel wraps" },
+        { name:"Flatbreads", qty:"8", use:"Falafel plates Wed+Thu" },
+        { name:"Sesame seeds", qty:"150g jar", use:"Daily on breakfast — biggest calcium boost. Buy a big jar, lasts all 3 weeks." },
+        { name:"Garam masala", qty:"1 jar", use:"Sunday curry — worth adding to staples" },
+        { name:"Turmeric", qty:"1 jar", use:"Breakfast scramble — you may already have this" },
+        { name:"Dark chocolate (70%+)", qty:"1 bar (100g)", use:"Chilli depth" },
+        { name:"Sweet potato", qty:"1kg (4–5 medium)", use:"Lentil burger wedges Mon+Tue" },
+      ]},
+    ]
+  },
+
+  // ── WEEK 2 ──────────────────────────────────────────────
+  {
+    note: "Week 2 is the lightest shop — no tempeh, no soba. The butternut squash is the main bulk item. If you bought chipotle and garam masala in Week 1 you're good.",
+    sections: [
+      { icon:"🥬", title:"Fresh Vegetables & Herbs", items:[
+        { name:"Kale", qty:"2 large bags (500g+)", use:"Breakfast all week" },
+        { name:"Spinach", qty:"1 bag (200g)", use:"Butter bean wraps, curry" },
+        { name:"Spring onions", qty:"2 bunches", use:"Fried rice, tabbouleh" },
+        { name:"Fresh parsley", qty:"1 large bunch", use:"Quinoa tabbouleh" },
+        { name:"Cherry tomatoes", qty:"1 punnet (200g)", use:"Tabbouleh" },
+        { name:"Cucumber", qty:"1", use:"Tabbouleh" },
+        { name:"Butternut squash", qty:"1 large (800g–1kg)", use:"Mac & cheese sauce Wed+Thu" },
+        { name:"Lemons", qty:"4", use:"Tabbouleh, lentil dip snack" },
+        { name:"Sweet potato", qty:"1kg", use:"Black bean chilli Fri+Sat" },
+      ]},
+      { icon:"🥶", title:"Frozen", items:[
+        { name:"Frozen edamame", qty:"700g", use:"Fried rice, peanut noodles, mac & cheese" },
+      ]},
+      { icon:"🌾", title:"Dry & Ambient", items:[
+        { name:"Brown rice", qty:"1kg", use:"Fried rice Mon+Tue — cook Sunday for day-old texture" },
+        { name:"Quinoa", qty:"400g", use:"Tabbouleh Sat+Sun" },
+        { name:"Wholemeal wraps / tortillas", qty:"8", use:"Butter bean wraps Thu+Fri" },
+        { name:"Chipotle paste", qty:"1 jar (if not left from Week 1)", use:"Black bean sweet potato chilli" },
+        { name:"Garam masala", qty:"1 jar (if not left from Week 1)", use:"Sunday curry" },
+      ]},
+    ]
+  },
+
+  // ── WEEK 3 ──────────────────────────────────────────────
+  {
+    note: "Week 3 is similar to Week 1 for fresh veg but skips kidney beans and courgette. Tempeh is back, same as Week 1.",
+    sections: [
+      { icon:"🥬", title:"Fresh Vegetables & Herbs", items:[
+        { name:"Kale", qty:"2 large bags (500g+)", use:"Breakfast all week + scrambles" },
+        { name:"Spring onions", qty:"2 bunches", use:"Sesame noodle salad, garnishes" },
+        { name:"Fresh parsley", qty:"2 large bunches", use:"Falafel + tabbouleh (essential)" },
+        { name:"Cherry tomatoes", qty:"1 punnet (200g)", use:"Tabbouleh" },
+        { name:"Cucumber", qty:"1", use:"Tabbouleh" },
+        { name:"Red pepper", qty:"3", use:"Thai tofu curry, stir-fry" },
+        { name:"Snap peas", qty:"200g", use:"Tempeh stir-fry Fri+Sat" },
+        { name:"Bok choy", qty:"400g (3 heads)", use:"Thai tofu curry Mon+Tue + stir-fry Fri+Sat" },
+        { name:"Avocado", qty:"3, mixed ripeness", use:"Black bean burritos Thu+Fri" },
+        { name:"Limes", qty:"5", use:"Burritos, Thai curry, black bean dip snack" },
+        { name:"Lemons", qty:"3", use:"Tabbouleh, falafel plates" },
+        { name:"Fresh coriander", qty:"1 bunch", use:"Thai curry garnish" },
+      ]},
+      { icon:"🥶", title:"Frozen & Chilled", items:[
+        { name:"Frozen edamame", qty:"800g", use:"Sesame noodle salad, stir-fry" },
+        { name:"Tempeh", qty:"2 × 200g packs", use:"Stir-fry Fri+Sat + Sun leftovers" },
+      ]},
+      { icon:"🌾", title:"Dry & Ambient", items:[
+        { name:"Soba noodles", qty:"300g", use:"Sesame noodle salad Sat+Sun" },
+        { name:"Brown rice", qty:"700g", use:"Thai curry + burritos" },
+        { name:"Quinoa", qty:"400g", use:"Tabbouleh Wed+Thu" },
+        { name:"Wholemeal wraps / tortillas", qty:"8", use:"Black bean burritos Thu+Fri" },
+        { name:"Flatbreads", qty:"8", use:"Falafel plates Wed+Thu" },
+        { name:"Garam masala", qty:"1 jar (if not left from Week 2)", use:"Sunday curry" },
+      ]},
+    ]
+  }
+];
+
+// ── RENDER SHOPPING LISTS ────────────────────────────────
+shoppingLists.forEach((weekList, wi) => {
+  const panel = document.getElementById('sl' + (wi + 1));
+  const totalItems = weekList.sections.reduce((a, s) => a + s.items.length, 0);
+
+  panel.innerHTML = `
+    <div class="sl-progress">
+      <span class="sl-prog-label">Progress</span>
+      <div class="sl-prog-track"><div class="sl-prog-fill" id="slprog${wi}" style="width:0%"></div></div>
+      <span class="sl-prog-count" id="slcount${wi}">0 / ${totalItems}</span>
+    </div>
+    <div class="sl-staples-note">✅ Everything on your staples list is already excluded. These are the only items you need to buy.</div>
+    <div class="note" style="margin-bottom:20px;font-style:italic">${weekList.note}</div>
+    ${weekList.sections.map(sec => `
+      <div class="sl-section">
+        <div class="sl-section-head">
+          <span class="sl-section-icon">${sec.icon}</span>
+          <span class="sl-section-title">${sec.title}</span>
+          <span class="sl-section-count">${sec.items.length} items</span>
+        </div>
+        <div class="sl-items">
+          ${sec.items.map(item => `
+            <div class="sl-item" onclick="toggleSLItem(this,${wi})">
+              <div class="sl-checkbox"><span class="sl-check-mark">✓</span></div>
+              <div class="sl-item-body">
+                <div class="sl-item-name">${item.name}</div>
+                <div class="sl-item-qty">${item.qty}</div>
+                <div class="sl-item-use">${item.use}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`).join('')}`;
+});
+
+function toggleSLItem(el, wi) {
+  el.classList.toggle('checked');
+  const panel = document.getElementById('sl' + (wi + 1));
+  const total = panel.querySelectorAll('.sl-item').length;
+  const checked = panel.querySelectorAll('.sl-item.checked').length;
+  const pct = Math.round(checked / total * 100);
+  document.getElementById('slprog' + wi).style.width = pct + '%';
+  document.getElementById('slcount' + wi).textContent = `${checked} / ${total}`;
+}
+</script>
+</body>
+</html>
